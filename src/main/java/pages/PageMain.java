@@ -1,4 +1,4 @@
-package SamokatRent;
+package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -10,7 +10,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 //Класс главной страницы
 public class PageMain {
     private WebDriver driver;
-        public MainPage(WebDriver driver) {
+    // Конструктор
+    public PageMain(WebDriver driver) {
         this.driver = driver;
     }
     private By mainScooterPage = By.xpath("//*[contains(@href,'https://qa-scooter.praktikum-services.ru/')]"); //Локатор URL Самоката
@@ -20,7 +21,8 @@ public class PageMain {
     public void clickOrderUpButton() {
         driver.findElement(orderUpButton).click();   // Клик на верхнюю кнопку "Заказать"
     }
-    private By orderDownButton = By.xpath("//button[@class='Button_Button__ra12g Button_UltraBig__UU3Lp' or (@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Заказать')]");
+    private By orderDownButton = By.xpath("//button[@class='Button_Button__ra12g Button_UltraBig__UU3Lp' " +
+            "or (@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Заказать')]");
     //Локатор нижней кнопки "Заказать"
 
     //Скролл и клик на нижнюю кнопку "Заказать"
@@ -59,17 +61,28 @@ public class PageMain {
     private By iLiveOutsideButton = By.id("accordion__heading-7"); // Локатор восьмой кнопки "Я живу за МКАДом, привезёте?"
 
 
-    private By howMuchDoesItCostText = By.xpath("//p[contains(text(),'Сутки — 400 рублей. Оплата курьеру — наличными или картой.')]"); // Локатор текста первой кнопки
-    private By iWantToSeveralScootersText = By.xpath("//p[contains(text(),'Пока что у нас так: один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов — один за другим.')]"); // Локатор текста второй кнопки
-    private By howIsRentalTimeCalculatedText = By.xpath("//p[contains(text(),'Допустим, вы оформляете заказ на 8 мая. Мы привозим самокат 8 мая в течение дня. Отсчёт времени аренды начинается с момента, когда вы оплатите заказ курьеру. Если мы привезли самокат 8 мая в 20:30, суточная аренда закончится 9 мая в 20:30.')]"); // Локатор текста третьей кнопки
-    private By isItPossibleToOrderScooterTodayText = By.xpath("//p[contains(text(),'Только начиная с завтрашнего дня. Но скоро станем расторопнее.')]"); // Локатор текста четвёртой кнопки
-    private By isItPossibleToExtendOrderText = By.xpath("//p[contains(text(),'Пока что нет! Но если что-то срочное — всегда можно позвонить в поддержку по красивому номеру 1010.')]"); // Локатор текста пятой кнопки
-    private By doYouBringChargerText = By.xpath("//p[contains(text(),'Самокат приезжает к вам с полной зарядкой. Этого хватает на восемь суток — даже если будете кататься без передышек и во сне. Зарядка не понадобится.')]"); // Локатор текста шестой кнопки
-    private By isItPossibleToCancelOrderText = By.xpath("//p[contains(text(),'Да, пока самокат не привезли. Штрафа не будет, объяснительной записки тоже не попросим. Все же свои.')]"); // Локатор текста седьмой кнопки
-    private By iLiveOutsideText = By.xpath("//p[contains(text(),'Да, обязательно. Всем самокатов! И Москве, и Московской области.')]"); // Локатор текста восьмой кнопки
+    private By howMuchDoesItCostText = By.xpath("//p[contains(text(),'Сутки — 400 рублей. " +
+            "Оплата курьеру — наличными или картой.')]");
+    private By iWantToSeveralScootersText = By.xpath("//p[contains(text(),'Пока что у нас так: " +
+            "один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов " +
+            "— один за другим.')]");
+    private By howIsRentalTimeCalculatedText = By.xpath("//p[contains(text(),'Допустим, вы оформляете " +
+            "заказ на 8 мая. Мы привозим самокат 8 мая в течение дня. " +
+            "Отсчёт времени аренды начинается с момента, когда вы оплатите заказ курьеру. " +
+            "Если мы привезли самокат 8 мая в 20:30, суточная аренда закончится 9 мая в 20:30.')]");
+    private By isItPossibleToOrderScooterTodayText = By.xpath("//p[contains(text(),'Только начиная " +
+            "с завтрашнего дня. Но скоро станем расторопнее.')]");
+    private By isItPossibleToExtendOrderText = By.xpath("//p[contains(text(),'Пока что нет! " +
+            "Но если что-то срочное — всегда можно позвонить в поддержку по красивому номеру 1010.')]");
+    private By doYouBringChargerText = By.xpath("//p[contains(text(),'Самокат приезжает к вам " +
+            "с полной зарядкой. Этого хватает на восемь суток — даже если будете кататься без передышек и во сне. " +
+            "Зарядка не понадобится.')]"); // Локатор текста шестой кнопки
+    private By isItPossibleToCancelOrderText = By.xpath("//p[contains(text(),'Да, пока самокат не " +
+            "привезли. Штрафа не будет, объяснительной записки тоже не попросим. Все же свои.')]");
+    private By iLiveOutsideText = By.xpath("//p[contains(text(),'Да, обязательно. Всем самокатов! " +
+            "И Москве, и Московской области.')]");
 
-    //Методы:
-// Методы для клика по кнопкам.
+// Методы для клика
     public void clickHowMuchDoesItCostButton() {
         driver.findElement(howMuchDoesItCostButton).click();
     }
