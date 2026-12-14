@@ -1,4 +1,5 @@
 package pages;
+
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -6,69 +7,91 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
+
 //Класс страницы "Для кого самокат"
 public class PageOrder {
     private WebDriver driver;
-    // Конструктор
+    private static final int TIMEOUT = 10;
+
     public PageOrder(WebDriver driver) {
         this.driver = driver;
     }
 
-
     //Локаторы формы "Для кого самокат"
-    private By firstNameField = By.xpath("//input[@placeholder='* Имя']"); //Локатор поля "Имя"
-    private By lastNameField = By.xpath("//input[@placeholder='* Фамилия']"); //Локатор поля "Фамилия"
-    private By addressField = By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']"); //Локатор поля "Адрес: куда привезти заказ"
-    private By metroStationField = By.xpath("//input[@placeholder='* Станция метро']"); //Локатор поля "Станция метро"
-    private By phoneNumberField = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']"); //Локатор поля "Телефон"
+    private By firstNameField = By.xpath("//input[@placeholder='* Имя']");
+    private By lastNameField = By.xpath("//input[@placeholder='* Фамилия']");
+    private By addressField = By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']");
+    private By metroStationField = By.xpath("//input[@placeholder='* Станция метро']");
+    private By phoneNumberField = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']");
+    private By nextButton = By.xpath("//button[contains(text(), 'Далее')]");
 
+    //Заголовок формы (для проверки, что открылась нужная форма)
+    private By forWhomScooterText = By.xpath("//div[text()='Для кого самокат']");
 
-    private By nextButton = By.xpath("//button[contains(@class, 'Button_Button__ra12g') and contains(text(), 'Далее')]"); //Локатор кнопки "Далее"
-
-    private By metroStation = (By.xpath(".//*[text() = 'Лубянка']"));  //Выбор нужной станции
-
+    private WebDriverWait getWait() {
+        return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT));
+    }
 
     //Методы заполнения данными полей
     public void setFirstName(String firstName) {
-        driver.findElement(firstNameField).sendKeys(firstName);
+        WebElement field = getWait().until(ExpectedConditions.visibilityOfElementLocated(firstNameField));
+        field.clear();
+        field.sendKeys(firstName);
     }
+
     public void setLastName(String lastName) {
-        driver.findElement(lastNameField).sendKeys(lastName);
+        WebElement field = getWait().until(ExpectedConditions.visibilityOfElementLocated(lastNameField));
+        field.clear();
+        field.sendKeys(lastName);
     }
+
     public void setDeliveryAddress(String address) {
-        driver.findElement(addressField).sendKeys(address);
+        WebElement field = getWait().until(ExpectedConditions.visibilityOfElementLocated(addressField));
+        field.clear();
+        field.sendKeys(address);
     }
-    public void  setMetro() {
-        driver.findElement(metroStationField).click();
-        driver.findElement(metroStation).click();
+
+    /**
+     * Выбор станции метро по названию.
+     * Кликаем по полю — ждём появления выпадающего списка — кликаем по нужной станции.
+     */
+    public void setMetro(String metroName) {
+        WebElement metroInput = getWait().until(
+                ExpectedConditions.elementToBeClickable(metroStationField));
+        metroInput.click();
+
+        // Ждём появления выпадающего списка и нужной станции
+        By metroOption = By.xpath("//div[contains(@class,'select-search')]//div[text()='" + metroName + "']");
+        WebElement option = getWait().until(
+                ExpectedConditions.elementToBeClickable(metroOption));
+        option.click();
     }
 
     public void setPhoneNumber(String phoneNumber) {
-        driver.findElement(phoneNumberField).sendKeys(phoneNumber);
+        WebElement field = getWait().until(ExpectedConditions.visibilityOfElementLocated(phoneNumberField));
+        field.clear();
+        field.sendKeys(phoneNumber);
     }
 
     public void nextButtonClick() {
-        driver.findElement(nextButton).click();
+        getWait().until(ExpectedConditions.elementToBeClickable(nextButton)).click();
     }
 
     //Заполнение сразу всех полей
-    public void fillOrderFormPage1(String firstName, String lastName, String address, String phoneNumber) {
+    public void fillOrderFormPage1(String firstName, String lastName, String address,
+                                   String metroName, String phoneNumber) {
         setFirstName(firstName);
         setLastName(lastName);
         setDeliveryAddress(address);
-        setMetro();
+        setMetro(metroName);
         setPhoneNumber(phoneNumber);
     }
 
-
-    private By forWhomScooterText = By.xpath(".//*[text() = 'Для кого самокат']"); //Локатор заголовка "Для кого самокат"
-
     //Проверка, что форма "Для кого самокат" открылась
     public void assertOrderDoneTextVisible() {
-        WebDriverWait wait = new WebDriverWait(driver, 3);
-        WebElement checkStatusTextElement = wait.until(ExpectedConditions.visibilityOfElementLocated(forWhomScooterText));
-        Assert.assertTrue("Текст 'Заказ оформлен' не виден", checkStatusTextElement.isDisplayed());
+        WebElement el = getWait().until(
+                ExpectedConditions.visibilityOfElementLocated(forWhomScooterText));
+        Assert.assertTrue("Текст 'Для кого самокат' не виден", el.isDisplayed());
     }
-
-
 }

@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
+
 //Класс страницы "Про аренду"
 public class PageAboutRent {
     private WebDriver driver;
@@ -31,7 +33,7 @@ public class PageAboutRent {
     private By yesButton = By.xpath("//button[@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Да']"); //Локатор кнопки "Да"
 
     //Локаторы появляющегося окна "Заказ оформлен"
-    private By checkStatusButton = By.xpath("//button[@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Посмотреть статус']"); //Локатор кнопки "Посмотреть статус"
+    private By checkStatusButton = By.xpath("//button[text()='Посмотреть статус']"); //Локатор кнопки "Посмотреть статус"
 
     private By getRentalPeriod = (By.xpath(".//*[text() = 'сутки']"));  //Выбор срока аренды
 
@@ -70,16 +72,20 @@ public class PageAboutRent {
 
     // Клик на кнопку "Да"
     public void clickYesButton() {
-        driver.findElement(yesButton).click();
+        //driver.findElement(yesButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(yesButton)).click();
     }
     // Клик на кнопку "Посмотреть статус"
     public void clickCheckStatusButton() {
-        driver.findElement(checkStatusButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(checkStatusButton)).click();
+        //driver.findElement(checkStatusButton).click();
     }
 
     //Проверка, что в окне "Заказ оформлен" появляется кнопка "Посмотреть статус", значит тест работает
     public void assertCheckStatusButtonVisible() {
-        WebDriverWait wait = new WebDriverWait(driver, 3);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement checkStatusButtonElement = wait.until(ExpectedConditions.visibilityOfElementLocated(checkStatusButton));
         Assert.assertTrue("Кнопка 'Посмотреть статус' не видна", checkStatusButtonElement.isDisplayed());
     }
@@ -88,7 +94,7 @@ public class PageAboutRent {
 
     //Проверка, что заголовок "Заказ оформлен" видим
     public void assertOrderDoneTextVisible() {
-        WebDriverWait wait = new WebDriverWait(driver, 3);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement checkStatusTextElement = wait.until(ExpectedConditions.visibilityOfElementLocated(orderDoneText));
         Assert.assertTrue("Текст 'Заказ оформлен' не виден", checkStatusTextElement.isDisplayed());
     }

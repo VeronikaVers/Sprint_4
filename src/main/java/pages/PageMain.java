@@ -1,11 +1,10 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 //Класс главной страницы
 public class PageMain {
@@ -26,15 +25,35 @@ public class PageMain {
     //Локатор нижней кнопки "Заказать"
 
     //Скролл и клик на нижнюю кнопку "Заказать"
+//    public void scrollToOrderDownButtonAndClick() {
+//        WebElement element = driver.findElement(orderDownButton);
+//        // Прокрутка к элементу
+//        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+//        // Ожидание
+//        WebDriverWait wait = new WebDriverWait(driver, 10);
+//        wait.until(ExpectedConditions.elementToBeClickable(orderDownButton));
+//        // Клик по кнопке
+//        element.click();
+//    }
+
     public void scrollToOrderDownButtonAndClick() {
         WebElement element = driver.findElement(orderDownButton);
-        // Прокрутка к элементу
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
-        // Ожидание
-        WebDriverWait wait = new WebDriverWait(driver, 3);
-        wait.until(ExpectedConditions.elementToBeClickable(orderDownButton));
-        // Клик по кнопке
-        element.click();
+
+        // Прокрутка к элементу так, чтобы он был по центру экрана,
+        // а не у верхнего края под липкой шапкой (замена scrollIntoView(true))
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", element);
+
+        // Ожидание кликабельности
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(orderDownButton));
+
+        // Клик: если обычный перехватывается шапкой — кликаем через JS
+        try {
+            element.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
     }
     public void clickOrderDownButton() {
         driver.findElement(orderDownButton).click();   // Клик на нижнюю кнопку "Заказать"

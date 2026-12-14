@@ -1,3 +1,4 @@
+//import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -5,7 +6,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-//import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import pages.PageAboutRent;
 import pages.PageMain;
 import pages.PageOrder;
@@ -17,12 +18,12 @@ import pages.PageOrder;
 //Проверить, что появилось окно с сообщением об успешном заказе
 @RunWith(Parameterized.class)
 public class OrderTestParameterized {
-    private final String firstName;
-    private final String lastName;
-    private final String address;
-    private final String phoneNumber;
-    private final String deliveryDate;
-    private final String comment;
+    private String firstName;
+    private String lastName;
+    private String address;
+    private String phoneNumber;
+    private String deliveryDate;
+    private String comment;
 
     private WebDriver driver;
     private PageMain mainPage;
@@ -52,10 +53,11 @@ public class OrderTestParameterized {
 
     @Before
     public void setUp() {
-        System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver.exe");
+        //WebDriverManager.chromedriver().setup();
+
         driver = new ChromeDriver(); // Хром
-        //System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
         //driver = new FirefoxDriver(); // Мозилла
+
         mainPage = new PageMain(driver);
         forWhomScooterPage = new PageOrder(driver);
         aboutRentPage = new PageAboutRent(driver);
@@ -69,22 +71,14 @@ public class OrderTestParameterized {
     public void testFullOrderByFirstButton() {
         mainPage.clickOrderUpButton(); //Клик на верхнюю кнопку "Заказать" на главной странице
 
-        forWhomScooterPage.fillOrderFormPage1(firstName, lastName, address, phoneNumber);  //Заполняется форма "Для кого самокат"
+        forWhomScooterPage.fillOrderFormPage1(firstName, lastName, address, "Лубянка", phoneNumber);  //Заполняется форма "Для кого самокат"
         forWhomScooterPage.nextButtonClick(); //Клик "Далее"
 
         aboutRentPage.fillOrderFormPage2(deliveryDate, comment); // Заполняется форма "Про аренду"
 
         aboutRentPage.clickPlaceOrderButton(); // Клик "Заказать"
-        aboutRentPage.clickYesButton(); //Клик "Да"
-        //aboutRentPage.clickCheckStatusButton(); // Клик "Оформить заказ", но пока её не трогаем.
-        //aboutRentPage.assertCheckStatusButtonVisible(); //Проверка, что кнопка "Оформить заказ" Появилась, значит тест пройден, запасной вариант
+        aboutRentPage.clickYesButton(); //Клик "Да" (хром падает)
         aboutRentPage.assertOrderDoneTextVisible(); //Проверка, что заголовок "Заказ оформлен" видим
-    }
-
-    @Test    //Тест второй кнопки
-    public void testSecondOrderButton() {
-        mainPage.scrollToOrderDownButtonAndClick(); //Скролл и клик на нижнюю кнопку "Заказать" на главной странице
-        forWhomScooterPage.assertOrderDoneTextVisible(); //Проверяется наличие текста "Для кого самокат"
     }
 
     @After

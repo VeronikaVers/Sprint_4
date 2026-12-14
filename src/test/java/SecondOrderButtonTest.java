@@ -1,3 +1,5 @@
+
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -15,9 +17,10 @@ public class SecondOrderButtonTest {
 
     @Before
     public void setUp() {
-        System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver.exe");
+        WebDriverManager.chromedriver().setup();
+
         driver = new ChromeDriver(); // Хром
-        //System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
+
         //driver = new FirefoxDriver(); // Мозилла
         mainPage = new PageMain(driver);
         forWhomScooterPage = new PageOrder(driver);
@@ -34,6 +37,7 @@ public class SecondOrderButtonTest {
 
     @After
     public void tearDown() {
+
         driver.quit();
     }
 }

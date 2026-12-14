@@ -1,3 +1,4 @@
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -41,9 +42,10 @@ public class ListTestParameterized {
     }
     @Before
     public void setUp() {
-        System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver.exe");
+        WebDriverManager.chromedriver().setup();
+
         driver = new ChromeDriver(); // Хром
-        //System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
+
         //driver = new FirefoxDriver(); // Мозилла
         mainPage = new PageMain(driver);
         driver.get(SCOOTER_URL);
