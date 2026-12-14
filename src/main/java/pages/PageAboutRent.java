@@ -80,10 +80,10 @@ public class PageAboutRent {
     public void clickCheckStatusButton() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.elementToBeClickable(checkStatusButton)).click();
-        //driver.findElement(checkStatusButton).click();
+
     }
 
-    //Проверка, что в окне "Заказ оформлен" появляется кнопка "Посмотреть статус", значит тест работает
+    //Проверка, что в окне "Заказ оформлен" появляется кнопка "Посмотреть статус"
     public void assertCheckStatusButtonVisible() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement checkStatusButtonElement = wait.until(ExpectedConditions.visibilityOfElementLocated(checkStatusButton));

@@ -24,17 +24,6 @@ public class PageMain {
             "or (@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Заказать')]");
     //Локатор нижней кнопки "Заказать"
 
-    //Скролл и клик на нижнюю кнопку "Заказать"
-//    public void scrollToOrderDownButtonAndClick() {
-//        WebElement element = driver.findElement(orderDownButton);
-//        // Прокрутка к элементу
-//        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
-//        // Ожидание
-//        WebDriverWait wait = new WebDriverWait(driver, 10);
-//        wait.until(ExpectedConditions.elementToBeClickable(orderDownButton));
-//        // Клик по кнопке
-//        element.click();
-//    }
 
     public void scrollToOrderDownButtonAndClick() {
         WebElement element = driver.findElement(orderDownButton);

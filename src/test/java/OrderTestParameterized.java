@@ -1,4 +1,4 @@
-//import io.github.bonigarcia.wdm.WebDriverManager;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -11,11 +11,11 @@ import pages.PageAboutRent;
 import pages.PageMain;
 import pages.PageOrder;
 
-//Заказ самоката (кнопка «Заказать» вверху и внизу страницы)
-//Позитивный сценарий:
-//Нажать «Заказать» (две кнопки)
-//Заполнить форму заказа
-//Проверить, что появилось окно с сообщением об успешном заказе
+/** Заказ самоката (кнопка «Заказать» вверху и внизу страницы)
+    Позитивный сценарий:
+    Нажать «Заказать» (две кнопки)
+    Заполнить форму заказа
+    Проверить, что появилось окно с сообщением об успешном заказе */
 @RunWith(Parameterized.class)
 public class OrderTestParameterized {
     private String firstName;
@@ -53,7 +53,6 @@ public class OrderTestParameterized {
 
     @Before
     public void setUp() {
-        //WebDriverManager.chromedriver().setup();
 
         driver = new ChromeDriver(); // Хром
         //driver = new FirefoxDriver(); // Мозилла
