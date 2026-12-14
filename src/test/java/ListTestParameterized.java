@@ -1,4 +1,4 @@
-import io.github.bonigarcia.wdm.WebDriverManager;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -42,11 +42,10 @@ public class ListTestParameterized {
     }
     @Before
     public void setUp() {
-        WebDriverManager.chromedriver().setup();
 
         driver = new ChromeDriver(); // Хром
+        driver = new FirefoxDriver(); // Мозилла
 
-        //driver = new FirefoxDriver(); // Мозилла
         mainPage = new PageMain(driver);
         driver.get(SCOOTER_URL);
         driver.manage().window().maximize();  //Расширение экрана
