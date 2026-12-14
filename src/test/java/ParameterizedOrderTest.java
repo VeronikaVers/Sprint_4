@@ -6,7 +6,6 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import pages.PageAboutRent;
 import pages.PageMain;
 import pages.PageOrder;
@@ -17,23 +16,22 @@ import pages.PageOrder;
     Заполнить форму заказа
     Проверить, что появилось окно с сообщением об успешном заказе */
 @RunWith(Parameterized.class)
-public class OrderTestParameterized {
+public class ParameterizedOrderTest {
     private String firstName;
     private String lastName;
     private String address;
     private String phoneNumber;
     private String deliveryDate;
     private String comment;
-
     private WebDriver driver;
-    private PageMain mainPage;
-    private PageOrder forWhomScooterPage;
-    private PageAboutRent aboutRentPage;
+    private PageMain pageMain;
+    private PageOrder pageOrder;
+    private PageAboutRent pageAboutRent;
 
     public static final String SCOOTER_URL = "https://qa-scooter.praktikum-services.ru/"; //Адрес главной страницы "Яндекс Самоката"
 
     //Конструктор
-    public OrderTestParameterized(String firstName, String lastName, String address, String phoneNumber, String deliveryDate, String comment) {
+    public ParameterizedOrderTest(String firstName, String lastName, String address, String phoneNumber, String deliveryDate, String comment) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
@@ -53,31 +51,28 @@ public class OrderTestParameterized {
 
     @Before
     public void setUp() {
-
         driver = new ChromeDriver(); // Хром
         //driver = new FirefoxDriver(); // Мозилла
-
-        mainPage = new PageMain(driver);
-        forWhomScooterPage = new PageOrder(driver);
-        aboutRentPage = new PageAboutRent(driver);
+        pageMain = new PageMain(driver);
+        pageOrder = new PageOrder(driver);
+        pageAboutRent = new PageAboutRent(driver);
         driver.get(SCOOTER_URL);
-        mainPage.clickCookieButton();
+        pageMain.clickCookieButton();
         driver.manage().window().maximize();  //Расширение экрана
-
     }
+
     @Test
 
     public void testFullOrderByFirstButton() {
-        mainPage.clickOrderUpButton(); //Клик на верхнюю кнопку "Заказать" на главной странице
+        pageMain.clickOrderUpButton(); //Клик на верхнюю кнопку "Заказать" на главной странице
 
-        forWhomScooterPage.fillOrderFormPage1(firstName, lastName, address, "Лубянка", phoneNumber);  //Заполняется форма "Для кого самокат"
-        forWhomScooterPage.nextButtonClick(); //Клик "Далее"
+        pageOrder.fillOrderFormPageUser(firstName, lastName, address, "Лубянка", phoneNumber);  //Заполняется форма "Для кого самокат"
+        pageOrder.nextButtonClick(); //Клик "Далее"
 
-        aboutRentPage.fillOrderFormPage2(deliveryDate, comment); // Заполняется форма "Про аренду"
-
-        aboutRentPage.clickPlaceOrderButton(); // Клик "Заказать"
-        aboutRentPage.clickYesButton(); //Клик "Да" (хром падает)
-        aboutRentPage.assertOrderDoneTextVisible(); //Проверка, что заголовок "Заказ оформлен" видим
+        pageAboutRent.fillOrderFormPageAboutRent(deliveryDate, comment); // Заполняется форма "Про аренду"
+        pageAboutRent.clickPlaceOrderButton(); // Клик "Заказать"
+        pageAboutRent.clickYesButton(); //Клик "Да" (хром падает)
+        pageAboutRent.assertOrderDoneTextVisible(); //Проверка, что заголовок "Заказ оформлен" видим
     }
 
     @After
