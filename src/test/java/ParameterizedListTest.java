@@ -6,23 +6,21 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import pages.PageMain;
 
 import static org.junit.Assert.assertEquals;
 
 //Выпадающий список в разделе «Вопросы о важном». Нужно проверить: когда нажимаешь на стрелочку, открывается соответствующий текст.
 @RunWith(Parameterized.class)
-public class ListTestParameterized {
+public class ParameterizedListTest {
 
-    private int index;
-    private String expected;
+    private final int index;
+    private final String expected;
     private WebDriver driver;
-    private PageMain mainPage;
+    private PageMain pageMain;
     public static final String SCOOTER_URL = "https://qa-scooter.praktikum-services.ru/"; //Адрес главной страницы "ЯНдекс Самоката"
 
-    //Конструктор класса
-    public ListTestParameterized(String expected, int index) {
+    public ParameterizedListTest(String expected, int index) {
         this.expected = expected;
         this.index = index;
     }
@@ -40,30 +38,27 @@ public class ListTestParameterized {
                 {"Да, обязательно. Всем самокатов! И Москве, и Московской области.", 7}
         };
     }
+
     @Before
     public void setUp() {
-
         driver = new ChromeDriver(); // Хром
-        driver = new FirefoxDriver(); // Мозилла
-
-        mainPage = new PageMain(driver);
+        //driver = new FirefoxDriver(); // Мозилла
+        pageMain = new PageMain(driver);
         driver.get(SCOOTER_URL);
         driver.manage().window().maximize();  //Расширение экрана
-        mainPage.clickCookieButton(); //Клик на куки
+        pageMain.clickCookieButton(); //Клик на куки
         //Скролл до начала таблицы, в Фаерфоксе тест проходит только с ним.
-        mainPage.scrollToTable();
-
+        pageMain.scrollToTable();
     }
 
     @Test
     public void testAccordionDropdown() {
-        mainPage.clickClosedDropdownByIndex(index);  //Клик по кнопке списка
-        assertEquals(expected, mainPage.getTextFromTextInputByIndex(index)); //Проверка выпадающего текста
+        pageMain.clickClosedDropdownByIndex(index);  //Клик по кнопке списка
+        assertEquals(expected, pageMain.getTextFromTextInputByIndex(index)); //Проверка выпадающего текста
     }
 
     @After
     public void tearDown() {
         driver.quit();
     }
-
 }
