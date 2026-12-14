@@ -11,7 +11,7 @@ import java.time.Duration;
 
 //Класс страницы "Для кого самокат"
 public class PageOrder {
-    private WebDriver driver;
+    private final WebDriver driver;
     private static final int TIMEOUT = 10;
 
     public PageOrder(WebDriver driver) {
@@ -19,12 +19,12 @@ public class PageOrder {
     }
 
     //Локаторы формы "Для кого самокат"
-    private By firstNameField = By.xpath("//input[@placeholder='* Имя']");
-    private By lastNameField = By.xpath("//input[@placeholder='* Фамилия']");
-    private By addressField = By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']");
-    private By metroStationField = By.xpath("//input[@placeholder='* Станция метро']");
-    private By phoneNumberField = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']");
-    private By nextButton = By.xpath("//button[contains(text(), 'Далее')]");
+    private final By firstNameField = By.xpath("//input[@placeholder='* Имя']");
+    private final By lastNameField = By.xpath("//input[@placeholder='* Фамилия']");
+    private final By addressField = By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']");
+    private final By metroStationField = By.xpath("//input[@placeholder='* Станция метро']");
+    private final By phoneNumberField = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']");
+    private final By nextButton = By.xpath("//button[contains(text(), 'Далее')]");
 
     //Заголовок формы (для проверки, что открылась нужная форма)
     private By forWhomScooterText = By.xpath("//div[text()='Для кого самокат']");
@@ -79,8 +79,8 @@ public class PageOrder {
     }
 
     //Заполнение сразу всех полей
-    public void fillOrderFormPage1(String firstName, String lastName, String address,
-                                   String metroName, String phoneNumber) {
+    public void fillOrderFormPageUser(String firstName, String lastName, String address,
+                                      String metroName, String phoneNumber) {
         setFirstName(firstName);
         setLastName(lastName);
         setDeliveryAddress(address);
